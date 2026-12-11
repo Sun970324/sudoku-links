@@ -146,8 +146,17 @@
   // Same parameter for both kinds of code — a 6-char room code and a longer
   // base62 puzzle code. The app tells them apart on its own, so this page
   // never needs to know which one it is holding.
-  var code = new URLSearchParams(location.search).get('c');
+  var params = new URLSearchParams(location.search);
+  var code = params.get('c');
   code = code === null ? '' : code.trim();
+  // A 2027 planner link also names its board (p=SL27-05) and what it is for
+  // (m=answer|claim, decision 0100). The app reads both, so the open-in-app
+  // attempt below carries them along with the code.
+  var planner = params.get('p');
+  var purpose = params.get('m');
+  var appQuery = 'c=' + encodeURIComponent(code) +
+    (planner ? '&p=' + encodeURIComponent(planner) : '') +
+    (planner && purpose ? '&m=' + encodeURIComponent(purpose) : '');
 
   // Campaign tag for the store links, so installs from an invite can be told
   // apart from the site's other pages (docs/index.html tags its own). Same
@@ -156,6 +165,7 @@
   // code is a puzzle share code; no code is a plain invite. The untagged hrefs
   // in the markup stay as the fallback if this script never runs.
   var campaign = code === '' ? 'invite'
+    : planner ? 'planner'
     : /^[2-9A-HJKMNP-Z]{6}$/.test(code.toUpperCase()) ? 'invite-room'
     : 'invite-puzzle';
   var APPSTORE_URL = 'https://apps.apple.com/app/apple-store/id6794986328' +
@@ -220,10 +230,10 @@
     leadState = 'none';
     render();
   } else {
-    var scheme = 'sudokuleague://open?c=' + encodeURIComponent(code);
+    var scheme = 'sudokuleague://open?' + appQuery;
     // Chrome's native app-or-store branch: opens the app when installed,
     // otherwise goes to the fallback URL. No timers, no guessing.
-    var intentUrl = 'intent://open?c=' + encodeURIComponent(code) +
+    var intentUrl = 'intent://open?' + appQuery +
       '#Intent;scheme=sudokuleague;package=jaywithme.sudoku;' +
       'S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end';
 
