@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sudoku League - 스도쿠 리그</title>
+<!--
+  Campaign link for posts outside the app (a community post, a social bio):
+  https://sudoku.jaywithme.com/go.html?s=<source>&c=<campaign>&m=<medium>
+  Make one with `dart run tool/campaign_link.dart`, which checks the values.
+
+  One link, both stores: a phone is sent straight to its own store with the
+  tags on (Play: utm_source/utm_medium/utm_campaign, read by Play Console's
+  acquisition report; App Store: pt + ct, read by App Store Connect's
+  campaign view). A desktop gets both buttons.
+
+  Each open is counted in GoatCounter as /go/<source>/<campaign> before the
+  redirect, so taps can be set against installs. The redirect waits for the
+  count at most 400 ms.
+
+  Staged here, published by hand to Sun970324/sudoku-links (README.md §2).
+-->
+<meta name="description" content="함께 즐겨요. 스도쿠 리그!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sudoku.jaywithme.com/go.html">
+<meta property="og:title" content="Sudoku League - 스도쿠 리그">
+<meta property="og:description" content="함께 즐겨요. 스도쿠 리그!">
+<meta property="og:image" content="https://sudoku.jaywithme.com/og_image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sudoku League - 스도쿠 리그">
+<meta name="twitter:description" content="함께 즐겨요. 스도쿠 리그!">
+<meta name="twitter:image" content="https://sudoku.jaywithme.com/og_image.png">
+<style>
+  /* The web home's look (docs/index.html), the same as open.html: navy, gold,
+     Mulmaru for the pixel type, square corners cut by .px. The fonts and
+     images are the home's own, and this page's text is cut into the font
+     subsets by tool/subset_web_fonts.sh. */
+  @font-face { font-family: "Mulmaru"; src: url("fonts/mulmaru.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "PretendardSub"; src: url("fonts/pretendard-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "PretendardSub"; src: url("fonts/pretendard-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #0a1736; --panel: #12244d; --line: #2a4277;
+    --ink: #eef4ff; --ink-2: #b5c4e6; --gold: #ffc83d;
+    --pixel: "Mulmaru", "PretendardSub", sans-serif;
+    --body: "PretendardSub", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+  p { margin: 0; }
+  a { color: var(--gold); }
+  .px { clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+  header.top { border-bottom: 2px solid var(--line); }
+  .bar { max-width: 32rem; height: 64px; margin: 0 auto; padding-inline: var(--gutter);
+         display: flex; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink);
+           text-decoration: none; font: 24px/1 var(--pixel); white-space: nowrap; }
+  .brand img { width: auto; height: 40px; }
+  .lang-toggle { margin-left: auto; min-height: 36px; padding: 6px 10px; font: 14px/1 var(--body);
+                 color: var(--ink-2); background: none; border: 2px solid var(--line);
+                 cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .lang-toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+  .eyebrow { font: 12px/1.5 var(--pixel); letter-spacing: 0.15em; color: var(--gold); }
+  h1 { margin: 8px 0 0; font: 36px/1.25 var(--pixel); font-weight: 400; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges img { display: block; height: 40px; width: auto; }
+  /* One language at a time. Only the inactive one is hidden, so every element
+     keeps whatever display type it would otherwise have. */
+  html[data-lang="ko"] .en { display: none !important; }
+  html[data-lang="en"] .ko { display: none !important; }
+  @media (max-width: 400px) {
+    h1 { font-size: 24px; line-height: 1.5; }
+  }
+  main { max-width: 32rem; margin: 0 auto; padding: 40px var(--gutter) 56px; }
+  .lead { margin-top: 12px; color: var(--ink-2); }
+  .badges { margin-top: 28px; }
+</style>
+<script>
+  // Language before first paint, so the wrong one never flashes. A stored
+  // choice wins (the same key as the home and open.html); otherwise the
+  // browser's own language decides. localStorage throws in Safari private
+  // mode, so every touch of it is guarded.
+  (function () {
+    var lang = null;
+    try { lang = window.localStorage.getItem('sl_lang'); } catch (e) {}
+    if (lang !== 'ko' && lang !== 'en') {
+      var tag = (navigator.languages && navigator.languages[0]) ||
+                navigator.language || 'en';
+      lang = String(tag).toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+    }
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="./"><img src="img/logo.png" width="103" height="80" alt=""><span class="ko">스도쿠 리그</span><span class="en">Sudoku League</span></a>
+    <!-- The label is the language you would switch *to*. -->
+    <button class="lang-toggle" id="langToggle" type="button"><span class="ko">English</span><span class="en">한국어</span></button>
+  </div>
+</header>
+<main>
+  <p class="eyebrow">SUDOKU LEAGUE</p>
+  <h1><span class="ko">함께 즐겨요</span><span class="en">Play together</span></h1>
+  <p class="lead"><span class="ko">이유를 알려주는 힌트와 실시간 랭크 대결로 배우는 스도쿠예요. 앱을 받아 오늘의 스도쿠에 도전해 보세요.</span><span class="en">Sudoku with hints that explain why, and live ranked matches. Get the app and try the Daily Sudoku.</span></p>
+  <div class="badges">
+    <a data-store="ios" href="https://apps.apple.com/app/id6794986328"><img class="ko" src="img/badges/apple_ko.svg" width="120" height="40" alt="App Store에서 다운로드"><img class="en" src="img/badges/apple_en.svg" width="120" height="40" alt="Download on the App Store"></a>
+    <a data-store="play" href="https://play.google.com/store/apps/details?id=jaywithme.sudoku"><img class="ko" src="img/badges/gp_ko.png" width="135" height="40" alt="Google Play에서 다운로드"><img class="en" src="img/badges/gp_en.png" width="135" height="40" alt="Get it on Google Play"></a>
+  </div>
+</main>
+<script>
+  document.getElementById('langToggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-lang') === 'ko' ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', next);
+    document.documentElement.lang = next;
+    try { window.localStorage.setItem('sl_lang', next); } catch (e) {}
+  });
+</script>
+
+<script>
+  var q = new URLSearchParams(location.search);
+  // Same rule as tool/campaign_link.dart, applied again here because anyone
+  // can type a URL: lowercase a-z 0-9 . _ -, at most 30 characters.
+  function tag(name) {
+    var v = (q.get(name) || '').toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    return v.slice(0, 30);
+  }
+  var source = tag('s') || 'unknown';
+  var campaign = tag('c');
+  var medium = tag('m') || 'referral';
+
+  // App Store Connect keeps one campaign token of at most 40 characters.
+  var ct = (campaign ? source + '-' + campaign : source).slice(0, 40);
+  var APPSTORE_URL = 'https://apps.apple.com/app/apple-store/id6794986328' +
+    '?pt=129224023&ct=' + ct + '&mt=8';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=jaywithme.sudoku' +
+    '&utm_source=' + source + '&utm_medium=' + medium +
+    '&utm_campaign=' + (campaign || source);
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-store]'), function (el) {
+    el.href = el.getAttribute('data-store') === 'ios' ? APPSTORE_URL : PLAY_URL;
+  });
+
+  var ua = navigator.userAgent;
+  var isAndroid = /Android/i.test(ua);
+  // iPadOS reports itself as a Mac; a touch screen tells it apart.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var target = isAndroid ? PLAY_URL : isIOS ? APPSTORE_URL : null;
+
+  var gone = false;
+  function go() {
+    if (gone || !target) return;
+    gone = true;
+    location.replace(target);
+  }
+
+  // Count only the canonical host: not a local preview.
+  if (location.hostname === 'sudoku.jaywithme.com') {
+    var path = '/go/' + source + (campaign ? '/' + campaign : '');
+    var px = new Image();
+    px.onload = px.onerror = go;
+    px.src = 'https://jaywithme.goatcounter.com/count?p=' +
+      encodeURIComponent(path) + '&r=' + encodeURIComponent(document.referrer) +
+      '&rnd=' + Math.random();
+    setTimeout(go, 400);
+  } else {
+    go();
+  }
+</script>
+</body>
+</html>
